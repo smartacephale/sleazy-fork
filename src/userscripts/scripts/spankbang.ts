@@ -3,7 +3,7 @@ import { createQualityFilter, Rules } from '../../core';
 
 export const meta: MonkeyUserScript = {
   name: 'SpankBang.com PervertMonkey',
-  version: '4.2.1',
+  version: '4.2.3',
   description:
     'Infinite scroll [optional]. Filter by Title and Duration. Sort by Duration and Views',
   match: ['https://*.spankbang.com/*', 'https://*.spankbang.*/*'],
@@ -29,7 +29,7 @@ const rules = new Rules({
     },
   },
   thumbImg: { strategy: 'auto' },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   customDataFilterFns: [{ qualityFilter }],
   schemeOptions: [
     'Title Filter',

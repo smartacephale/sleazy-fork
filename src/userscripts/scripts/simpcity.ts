@@ -3,7 +3,7 @@ import { Rules } from '../../core';
 
 export const meta: MonkeyUserScript = {
   name: 'Simpcity PervertMonkey',
-  version: '1.0.4',
+  version: '1.0.6',
   description: 'Infinite scroll [optional], Filter by Title and Uploader, Sort by Views',
   match: [
     'https://simpcity.cr/threads/*',
@@ -45,7 +45,7 @@ const structItemConfig: RulesConfig = {
       },
     },
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: ['Title Filter', 'Uploader Filter', 'Sort By Views', 'Badge', 'Advanced'],
 };
 
@@ -81,7 +81,7 @@ const threadConfig: RulesConfig = {
     strategy: 'auto-text',
     getUrlSelector: 'a[href*=threads]',
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: ['Title Filter', 'Badge', 'Advanced'],
 };
 

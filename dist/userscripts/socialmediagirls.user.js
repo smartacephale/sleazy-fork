@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Socialmediagirls PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.0.6
+// @version      1.0.8
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title
 // @license      MIT
@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://forums.socialmediagirls.com/threads/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-end
@@ -34,7 +34,7 @@ var ___utils = ___core;
 			strategy: "auto-text",
 			getUrlSelector: "a[href*=threads]"
 		},
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		schemeOptions: [
 			"Title Filter",
 			"Badge",

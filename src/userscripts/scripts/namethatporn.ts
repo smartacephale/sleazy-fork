@@ -4,7 +4,7 @@ import { Rules } from '../../core';
 
 export const meta: MonkeyUserScript = {
   name: 'NameThatPorn PervertMonkey',
-  version: '3.0.21',
+  version: '3.0.23',
   description: 'Infinite scroll [optional], Filter by Title, Uploader and Solved/Unsolved',
   match: ['https://namethatporn.com/*'],
 };
@@ -26,7 +26,7 @@ const rules = new Rules({
   paginationStrategyOptions: {
     paginationSelector: '#smi_wrp, #nsw_p',
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   customDataFilterFns: [
     {
       filterSolved: (e, state) => (state.filterSolved && e.solved) as boolean,

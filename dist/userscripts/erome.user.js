@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Erome PervertMonkey
 // @namespace    pervertmonkey
-// @version      5.0.22
+// @version      5.0.24
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title, Uploader and Video/Photo albums, Sort by Views. Show/Hide Photos in album. Remove disclaimer. Restore Search Bar
 // @license      MIT
@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        *://*.erome.com/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle
@@ -27,7 +27,7 @@ var ___utils = ___core;
 	var $ = (() => typeof unsafeWindow != "undefined" ? unsafeWindow : void 0)().$;
 	var rules = new ___core.Rules({
 		containerSelector: "#albums",
-		gropeStrategy: "all-in-one",
+		thumbsGrabStrategy: "all-in-one",
 		thumbs: { selector: "div[id^=album-]" },
 		thumb: { selectors: {
 			title: ".album-title",

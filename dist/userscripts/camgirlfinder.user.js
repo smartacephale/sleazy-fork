@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CamGirlFinder PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.6.20
+// @version      1.6.22
 // @author       violent-orangutan
 // @description  Adds model links for CamWhores, webcamrecordings, recu.me, camvideos, privat-zapisi
 // @license      MIT
@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://camgirlfinder.net/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==

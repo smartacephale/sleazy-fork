@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Simpcity PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.0.4
+// @version      1.0.6
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title and Uploader, Sort by Views
 // @license      MIT
@@ -15,7 +15,7 @@
 // @match        https://simpcity.cr/forums/*
 // @match        https://simpcity.cr/account/bookmarks*
 // @match        https://simpcity.cr/tags/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-end
@@ -70,7 +70,7 @@ var ___utils = ___core;
 				type: "float"
 			}
 		} },
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		schemeOptions: [
 			"Title Filter",
 			"Uploader Filter",
@@ -89,7 +89,7 @@ var ___utils = ___core;
 			strategy: "auto-text",
 			getUrlSelector: "a[href*=threads]"
 		},
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		schemeOptions: [
 			"Title Filter",
 			"Badge",

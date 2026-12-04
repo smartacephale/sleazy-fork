@@ -4,14 +4,16 @@ import { Rules } from '../../core';
 import {
   exterminateVideo,
   findProperty,
+  formatTimeToHHMMSS,
   instantiateTemplate,
   OnHover,
   // watchDomChangesWithThrottle,
 } from '../../utils';
+import { secondsToHhMmSs } from '../../utils/parsers/time-parser';
 
 export const meta: MonkeyUserScript = {
   name: 'Xhamster PervertMonkey',
-  version: '5.1.1',
+  version: '5.1.4',
   description:
     'Infinite scroll [optional], Filter by Title, Duration and Watched/Unwatched. Sort by Duration and Views',
   match: ['https://*.xhamster.com/*', 'https://*.xhamster.*/*'],
@@ -37,7 +39,7 @@ function createThumb(data: Record<string, string>): HTMLElement {
   const text = {
     '.video-thumb-views': data.views,
     '[title]': data.title,
-    '[data-role="video-duration"] div': data.duration,
+    '[data-role="video-duration"] div': secondsToHhMmSs(data.duration as any as number),
   };
 
   return instantiateTemplate('[data-video-type="video"].video-thumb', attrsToReplace, text);
@@ -145,7 +147,7 @@ const rules = new Rules({
     strategy: 'auto',
     remove: '[loading]',
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   customDataFilterFns: [
     {
       filterWatched: (e, state) => !!(state.filterWatched && e.watched),

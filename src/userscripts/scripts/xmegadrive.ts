@@ -5,7 +5,7 @@ import { circularShift, OnHover, Tick } from '../../utils';
 
 export const meta: MonkeyUserScript = {
   name: 'xmegadrive PervertMonkey',
-  version: '1.0.3',
+  version: '1.0.5',
   description:
     'Infinite scroll [optional]. Filter by Title and Duration. Sort by Duration and Views.',
   match: ['https://*.xmegadrive.com/*'],
@@ -35,7 +35,7 @@ const rules = new Rules({
   thumbImg: {
     selector: 'data-original',
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: ['Title Filter', 'Duration Filter', 'Sort By', 'Badge', 'Advanced'],
   animatePreview,
 });

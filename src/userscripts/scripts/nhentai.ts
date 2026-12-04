@@ -4,7 +4,7 @@ import { parseHtml } from '../../utils';
 
 export const meta: MonkeyUserScript = {
   name: 'NHentai PervertMonkey',
-  version: '4.0.21',
+  version: '4.0.23',
   description: 'Infinite scroll [optional], Filter by Title',
   match: ['https://*.nhentai.net/*', 'https://*.nhentai.*/*'],
 };
@@ -18,7 +18,7 @@ const nhentaiRules = new Rules({
   thumbImg: { strategy: 'auto', remove: 'auto' },
   containerSelectorLast: '.index-container, .container',
   schemeOptions: ['Title Filter', 'Badge', 'Advanced'],
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
 });
 
 const filterDescriptors = {

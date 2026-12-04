@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NameThatPorn PervertMonkey
 // @namespace    pervertmonkey
-// @version      3.0.21
+// @version      3.0.23
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title, Uploader and Solved/Unsolved
 // @license      MIT
@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://namethatporn.com/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle
@@ -37,7 +37,7 @@ var ___utils = ___core;
 		} },
 		thumbImg: { selector: (img) => img.getAttribute("data-dyn")?.concat(".webp") || img.getAttribute("src") },
 		paginationStrategyOptions: { paginationSelector: "#smi_wrp, #nsw_p" },
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		customDataFilterFns: [{ filterSolved: (e, state) => state.filterSolved && e.solved }, { filterUnsolved: (e, state) => state.filterUnsolved && !e.solved }],
 		schemeOptions: [
 			"Title Filter",

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         xmegadrive PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.0.3
+// @version      1.0.5
 // @author       violent-orangutan
 // @description  Infinite scroll [optional]. Filter by Title and Duration. Sort by Duration and Views.
 // @license      MIT
@@ -12,7 +12,7 @@
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://*.xmegadrive.com/*
 // @exclude      https://*.xmegadrive.com/*mode=async*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle
@@ -44,7 +44,7 @@ var ___utils = ___core;
 		},
 		dataManagerOptions: { removeDuplicates: true },
 		thumbImg: { selector: "data-original" },
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		schemeOptions: [
 			"Title Filter",
 			"Duration Filter",

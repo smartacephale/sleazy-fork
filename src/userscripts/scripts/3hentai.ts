@@ -4,7 +4,7 @@ import { circularShift, OnHover, Tick } from '../../utils';
 
 export const meta: MonkeyUserScript = {
   name: '3Hentai PervertMonkey',
-  version: '1.0.21',
+  version: '1.0.23',
   description: 'Infinite scroll [optional], Filter by Title, thumb preview',
   match: 'https://*.3hentai.net/*',
 };
@@ -22,7 +22,7 @@ const rules = new Rules({
   thumbImg: {
     strategy: 'auto',
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: ['Title Filter', 'Badge', 'Advanced'],
   animatePreview,
 });

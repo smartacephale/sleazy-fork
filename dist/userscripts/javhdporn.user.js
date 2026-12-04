@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Javhdporn PervertMonkey
 // @namespace    pervertmonkey
-// @version      3.0.21
+// @version      3.0.23
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title and Duration, Sort By Duration and Views
 // @license      MIT
@@ -12,7 +12,7 @@
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://*.javhdporn.net/*
 // @match        https://*.javhdporn.*/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle

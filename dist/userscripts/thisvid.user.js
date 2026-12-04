@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ThisVid.com PervertMonkey
 // @namespace    pervertmonkey
-// @version      8.0.24
+// @version      8.0.26
 // @author       violent-orangutan
 // @description  Infinite scroll [optional]. Preview for private videos. Filter by Title, Duration, Quality and Public/Private. Sort by Duration and Views. Private/Public feed of friends uploads. Check access to private vids. Mass friend request button. Sorts messages. Download button 📼
 // @license      MIT
@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://*.thisvid.com/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle
@@ -907,7 +907,7 @@ var ___utils = ___core;
 				}]
 			}
 		],
-		gropeStrategy: "all-in-all"
+		thumbsGrabStrategy: "all-in-all"
 	};
 	var config = IS_MY_MEMBER_PAGE || IS_MY_WALL ? await(createPrivateFeed()) : defaultRulesConfig;
 	var rules = new ___core.Rules(config);

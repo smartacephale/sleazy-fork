@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motherless PervertMonkey
 // @namespace    pervertmonkey
-// @version      5.0.26
+// @version      5.0.28
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title, Uploader and Duration, Sort by Duration and Views
 // @license      MIT
@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://motherless.xxx/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addElement
 // @grant        GM_addStyle
 // @grant        unsafeWindow
@@ -44,7 +44,7 @@ var ___utils = ___core;
 		thumbImg: { strategy: "auto" },
 		paginationStrategyOptions: { paginationSelector: ".pagination_link, .ml-pagination" },
 		animatePreview,
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		schemeOptions: [
 			"Title Filter",
 			"Uploader Filter",

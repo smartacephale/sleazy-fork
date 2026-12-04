@@ -15,14 +15,20 @@ export function formatTimeToHHMMSS(timeStr: string): string {
 
 /**
  * Converts a time string (HH:MM:SS or duration format) to total seconds.
- * @param timeStr - The time string to convert.
+ * @param time - The time string to convert.
  * @returns The total number of seconds.
  */
-export function timeToSeconds(timeStr: string): number {
-  const normalized = /[a-zA-Z]/.test(timeStr) ? formatTimeToHHMMSS(timeStr) : timeStr;
+export function timeToSeconds(time: string): number {
+  const normalized = /[a-zA-Z]/.test(time) ? formatTimeToHHMMSS(time) : time;
 
   return normalized
     .split(':')
     .reverse()
     .reduce((total, unit, index) => total + parseInt(unit, 10) * 60 ** index, 0);
+}
+
+export function secondsToHhMmSs(seconds: number): string {
+  return [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), Math.floor(seconds % 60)]
+    .map((n) => String(n).padStart(2, '0'))
+    .join(':');
 }

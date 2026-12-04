@@ -4,7 +4,7 @@ import { Rules } from '../../core';
 
 export const meta: MonkeyUserScript = {
   name: 'Erome PervertMonkey',
-  version: '5.0.22',
+  version: '5.0.24',
   description:
     'Infinite scroll [optional], Filter by Title, Uploader and Video/Photo albums, Sort by Views. Show/Hide Photos in album. Remove disclaimer. Restore Search Bar',
   match: ['*://*.erome.com/*'],
@@ -14,7 +14,7 @@ const $ = (unsafeWindow as any).$;
 
 const rules = new Rules({
   containerSelector: '#albums',
-  gropeStrategy: 'all-in-one',
+  thumbsGrabStrategy: 'all-in-one',
   thumbs: {
     selector: 'div[id^=album-]',
   },

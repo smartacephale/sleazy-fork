@@ -5,7 +5,7 @@ import { OnHover, querySelectorLast } from '../../utils';
 
 export const meta: MonkeyUserScript = {
   name: 'Eporner PervertMonkey',
-  version: '2.2.1',
+  version: '2.2.3',
   description:
     'Infinite scroll [optional], Filter by Title, Uploader, Duration and HD, Sort by Views and Duration',
   match: ['https://*.eporner.com/*', 'https://*.eporner.*/*'],
@@ -65,7 +65,7 @@ const rules = new Rules({
     'Badge',
     'Advanced',
   ],
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   animatePreview,
 });
 

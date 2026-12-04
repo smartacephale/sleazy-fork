@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         x-x-x.video PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.0.0
+// @version      1.0.2
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title and Duration, Sort by Duration
 // @license      MIT
@@ -13,7 +13,7 @@
 // @match        https://x-x-x.video/*
 // @match        https://x-x-x.tube/*
 // @match        https://*.extreme.adult/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle

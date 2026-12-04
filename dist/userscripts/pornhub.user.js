@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PornHub PervertMonkey
 // @namespace    pervertmonkey
-// @version      4.0.22
+// @version      4.0.24
 // @author       violent-orangutan
 // @description  Infinite scroll [optional]. Filter by Title, Uploader and Duration. Sort by Duration and Views
 // @license      MIT
@@ -12,7 +12,7 @@
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://*.pornhub.com/*
 // @exclude      https://*.pornhub.com/embed/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle
@@ -45,7 +45,7 @@ var ___utils = ___core;
 			}
 		} },
 		thumbImg: { selector: ["data-mediumthumb", "data-image"] },
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		schemeOptions: [
 			"Title Filter",
 			"Uploader Filter",

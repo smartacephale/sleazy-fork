@@ -11,7 +11,7 @@ import {
 
 export const meta: MonkeyUserScript = {
   name: 'Motherless PervertMonkey',
-  version: '5.0.26',
+  version: '5.0.28',
   description:
     'Infinite scroll [optional], Filter by Title, Uploader and Duration, Sort by Duration and Views',
   match: ['https://motherless.xxx/*'],
@@ -37,7 +37,7 @@ const rules = new Rules({
     paginationSelector: '.pagination_link, .ml-pagination',
   },
   animatePreview,
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: [
     'Title Filter',
     'Uploader Filter',

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Xhamster PervertMonkey
 // @namespace    pervertmonkey
-// @version      5.1.1
+// @version      5.1.4
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title, Duration and Watched/Unwatched. Sort by Duration and Views
 // @license      MIT
@@ -13,7 +13,7 @@
 // @match        https://*.xhamster.com/*
 // @match        https://*.xhamster.*/*
 // @exclude      https://*.xhamster.com/embed*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.30/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.31/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addElement
 // @grant        GM_addStyle
 // @grant        unsafeWindow
@@ -28,6 +28,13 @@ var ___utils = ___core;
 	"use strict";
 	var _GM_addElement = (() => typeof GM_addElement != "undefined" ? GM_addElement : void 0)();
 	var _unsafeWindow = (() => typeof unsafeWindow != "undefined" ? unsafeWindow : void 0)();
+	function secondsToHhMmSs(seconds) {
+		return [
+			Math.floor(seconds / 3600),
+			Math.floor(seconds % 3600 / 60),
+			Math.floor(seconds % 60)
+		].map((n) => String(n).padStart(2, "0")).join(":");
+	}
 	var IS_PLAYLIST = /^\/my\/favorites\/videos\/\w+/.test(location.pathname);
 	function createThumb(data) {
 		const attrsToReplace = {
@@ -43,7 +50,7 @@ var ___utils = ___core;
 		const text = {
 			".video-thumb-views": data.views,
 			"[title]": data.title,
-			"[data-role=\"video-duration\"] div": data.duration
+			"[data-role=\"video-duration\"] div": secondsToHhMmSs(data.duration)
 		};
 		return (0, ___utils.instantiateTemplate)("[data-video-type=\"video\"].video-thumb", attrsToReplace, text);
 	}
@@ -110,7 +117,7 @@ var ___utils = ___core;
 			strategy: "auto",
 			remove: "[loading]"
 		},
-		gropeStrategy: "all-in-all",
+		thumbsGrabStrategy: "all-in-all",
 		customDataFilterFns: [{ filterWatched: (e, state) => !!(state.filterWatched && e.watched) }, { filterUnwatched: (e, state) => !!(state.filterUnwatched && !e.watched) }],
 		schemeOptions: [
 			"Title Filter",

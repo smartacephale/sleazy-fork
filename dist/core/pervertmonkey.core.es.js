@@ -416,11 +416,11 @@ function formatTimeToHHMMSS(timeStr) {
 }
 /**
 * Converts a time string (HH:MM:SS or duration format) to total seconds.
-* @param timeStr - The time string to convert.
+* @param time - The time string to convert.
 * @returns The total number of seconds.
 */
-function timeToSeconds(timeStr) {
-	return (/[a-zA-Z]/.test(timeStr) ? formatTimeToHHMMSS(timeStr) : timeStr).split(":").reverse().reduce((total, unit, index) => total + parseInt(unit, 10) * 60 ** index, 0);
+function timeToSeconds(time) {
+	return (/[a-zA-Z]/.test(time) ? formatTimeToHHMMSS(time) : time).split(":").reverse().reduce((total, unit, index) => total + parseInt(unit, 10) * 60 ** index, 0);
 }
 // src/utils/parsers/index.ts
 function parseUrl(s) {
@@ -8718,11 +8718,11 @@ var Rules = class {
 		if (!this.paginationStrategy.hasPagination) return;
 		this.infiniteScroller = InfiniteScroller.create(this);
 	}
-	gropeStrategy = "all-in-one";
+	thumbsGrabStrategy = "all-in-one";
 	gropeInit() {
-		if (!this.gropeStrategy) return;
-		if (this.gropeStrategy === "all-in-one") this.dataManager?.parseData(this.container, this.container);
-		if (this.gropeStrategy === "all-in-all") getCommonParents(this.thumbsParser.getThumbs(document.body)).forEach((c) => {
+		if (!this.thumbsGrabStrategy) return;
+		if (this.thumbsGrabStrategy === "all-in-one") this.dataManager?.parseData(this.container, this.container);
+		if (this.thumbsGrabStrategy === "all-in-all") getCommonParents(this.thumbsParser.getThumbs(document.body)).forEach((c) => {
 			this.dataManager.parseData(c, c, true);
 		});
 	}

@@ -21,7 +21,7 @@ import {
 
 export const meta: MonkeyUserScript = {
   name: 'ThisVid.com PervertMonkey',
-  version: '8.0.24',
+  version: '8.0.26',
   description:
     'Infinite scroll [optional]. Preview for private videos. Filter by Title, Duration, Quality and Public/Private. Sort by Duration and Views. Private/Public feed of friends uploads. Check access to private vids. Mass friend request button. Sorts messages. Download button 📼',
   match: ['https://*.thisvid.com/*'],
@@ -121,7 +121,7 @@ const defaultRulesConfig: RulesConfig = {
       content: [{ autoRequestAccess: false, label: 'check access sends friend requests' }],
     },
   ],
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
 };
 
 const config: RulesConfig =

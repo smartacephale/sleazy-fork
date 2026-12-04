@@ -105,14 +105,14 @@ export class Rules {
     this.infiniteScroller = InfiniteScroller.create(this);
   }
 
-  public gropeStrategy: 'all-in-one' | 'all-in-all' = 'all-in-one';
+  public thumbsGrabStrategy: 'all-in-one' | 'all-in-all' = 'all-in-one';
 
   public gropeInit() {
-    if (!this.gropeStrategy) return;
-    if (this.gropeStrategy === 'all-in-one') {
+    if (!this.thumbsGrabStrategy) return;
+    if (this.thumbsGrabStrategy === 'all-in-one') {
       this.dataManager?.parseData(this.container, this.container);
     }
-    if (this.gropeStrategy === 'all-in-all') {
+    if (this.thumbsGrabStrategy === 'all-in-all') {
       getCommonParents(this.thumbsParser.getThumbs(document.body)).forEach((c) => {
         this.dataManager.parseData(c, c, true);
       });

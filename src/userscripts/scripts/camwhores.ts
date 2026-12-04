@@ -17,7 +17,7 @@ import {
 
 export const meta: MonkeyUserScript = {
   name: 'CamWhores PervertMonkey',
-  version: '3.0.25',
+  version: '3.0.27',
   description:
     'Infinite scroll [optional]. Filter by Title, Duration and Private/Public. Sort by Duration and Views. Mass friend request button. Download button',
   match: ['https://*.camwhores.tv/*', 'https://*.camwhores.*/*'],
@@ -60,7 +60,7 @@ const rules = new Rules({
   thumbImg: {
     selector: 'data-original',
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: [
     'Title Filter',
     'Duration Filter',

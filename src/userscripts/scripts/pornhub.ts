@@ -3,7 +3,7 @@ import { Rules } from '../../core';
 
 export const meta: MonkeyUserScript = {
   name: 'PornHub PervertMonkey',
-  version: '4.0.22',
+  version: '4.0.24',
   description:
     'Infinite scroll [optional]. Filter by Title, Uploader and Duration. Sort by Duration and Views',
   match: ['https://*.pornhub.com/*'],
@@ -35,7 +35,7 @@ const rules = new Rules({
   thumbImg: {
     selector: ['data-mediumthumb', 'data-image'],
   },
-  gropeStrategy: 'all-in-all',
+  thumbsGrabStrategy: 'all-in-all',
   schemeOptions: [
     'Title Filter',
     'Uploader Filter',
