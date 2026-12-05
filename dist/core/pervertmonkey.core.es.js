@@ -422,6 +422,13 @@ function formatTimeToHHMMSS(timeStr) {
 function timeToSeconds(time) {
 	return (/[a-zA-Z]/.test(time) ? formatTimeToHHMMSS(time) : time).split(":").reverse().reduce((total, unit, index) => total + parseInt(unit, 10) * 60 ** index, 0);
 }
+function secondsToHhMmSs(seconds) {
+	return [
+		Math.floor(seconds / 3600),
+		Math.floor(seconds % 3600 / 60),
+		Math.floor(seconds % 60)
+	].map((n) => String(n).padStart(2, "0")).join(":");
+}
 // src/utils/parsers/index.ts
 function parseUrl(s) {
 	return new URL(typeof s === "string" ? s : s.href);
@@ -8774,6 +8781,6 @@ var Rules = class {
 		this.reset();
 	}
 };
-export { DataFilter, DataManager, DefaultScheme, InfiniteScroller, JabronioGuiController, LazyImgLoader, MOBILE_UA, Observer, OnHover, PaginationStrategy, PaginationStrategyDataParams, PaginationStrategyPathnameParams, PaginationStrategySearchParams, RegexFilter, Rules, StoreStateDefault, ThumbDataParser, ThumbImgParser, ThumbsParser, Tick, areElementsAlike, chunks, circularShift, containMutation, copyAttributes, createQualityFilter, downloader, exterminateVideo, fetchHtml, fetchJson, fetchText, fetchWith, findNextSibling, findProperty, formatTimeToHHMMSS, getCommonParents, getDocumentBody, getPaginationStrategy, getSelectorFnsFromScheme, instantiateTemplate, irange, memoize, objectToFormData, parseCssUrl, parseDataParams, parseDocument, parseDocumentBody, parseHtml, parseIntegerOr, parseNumericAbbreviation, parseUrl, querySelectorLast, querySelectorLastNumber, querySelectorOrSelf, querySelectorText, range, removeClassesAndDataAttributes, replaceElementTag, runIdleJob, sanitizeStr, splitWith, timeToSeconds, wait, waitForElementToAppear, waitForElementToDisappear, watchDomChangesWithThrottle, watchElementChildrenCount };
+export { DataFilter, DataManager, DefaultScheme, InfiniteScroller, JabronioGuiController, LazyImgLoader, MOBILE_UA, Observer, OnHover, PaginationStrategy, PaginationStrategyDataParams, PaginationStrategyPathnameParams, PaginationStrategySearchParams, RegexFilter, Rules, StoreStateDefault, ThumbDataParser, ThumbImgParser, ThumbsParser, Tick, areElementsAlike, chunks, circularShift, containMutation, copyAttributes, createQualityFilter, downloader, exterminateVideo, fetchHtml, fetchJson, fetchText, fetchWith, findNextSibling, findProperty, formatTimeToHHMMSS, getCommonParents, getDocumentBody, getPaginationStrategy, getSelectorFnsFromScheme, instantiateTemplate, irange, memoize, objectToFormData, parseCssUrl, parseDataParams, parseDocument, parseDocumentBody, parseHtml, parseIntegerOr, parseNumericAbbreviation, parseUrl, querySelectorLast, querySelectorLastNumber, querySelectorOrSelf, querySelectorText, range, removeClassesAndDataAttributes, replaceElementTag, runIdleJob, sanitizeStr, secondsToHhMmSs, splitWith, timeToSeconds, wait, waitForElementToAppear, waitForElementToDisappear, watchDomChangesWithThrottle, watchElementChildrenCount };
 
 //# sourceMappingURL=pervertmonkey.core.es.js.map

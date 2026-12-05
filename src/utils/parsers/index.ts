@@ -1,4 +1,4 @@
-export { formatTimeToHHMMSS, timeToSeconds } from './time-parser';
+export * from './time-parser';
 
 export function parseUrl(s: HTMLAnchorElement | Location | URL | string): URL {
   return new URL(typeof s === 'string' ? s : s.href);

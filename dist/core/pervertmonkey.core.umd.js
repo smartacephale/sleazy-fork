@@ -425,6 +425,13 @@
 	function timeToSeconds(time) {
 		return (/[a-zA-Z]/.test(time) ? formatTimeToHHMMSS(time) : time).split(":").reverse().reduce((total, unit, index) => total + parseInt(unit, 10) * 60 ** index, 0);
 	}
+	function secondsToHhMmSs(seconds) {
+		return [
+			Math.floor(seconds / 3600),
+			Math.floor(seconds % 3600 / 60),
+			Math.floor(seconds % 60)
+		].map((n) => String(n).padStart(2, "0")).join(":");
+	}
 	// src/utils/parsers/index.ts
 	function parseUrl(s) {
 		return new URL(typeof s === "string" ? s : s.href);
@@ -8837,6 +8844,7 @@ Expected function or array of functions, received type ${typeof t}.`), ot);
 	exports.replaceElementTag = replaceElementTag;
 	exports.runIdleJob = runIdleJob;
 	exports.sanitizeStr = sanitizeStr;
+	exports.secondsToHhMmSs = secondsToHhMmSs;
 	exports.splitWith = splitWith;
 	exports.timeToSeconds = timeToSeconds;
 	exports.wait = wait;

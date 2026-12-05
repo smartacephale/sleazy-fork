@@ -4,16 +4,15 @@ import { Rules } from '../../core';
 import {
   exterminateVideo,
   findProperty,
-  formatTimeToHHMMSS,
   instantiateTemplate,
   OnHover,
+  secondsToHhMmSs,
   // watchDomChangesWithThrottle,
 } from '../../utils';
-import { secondsToHhMmSs } from '../../utils/parsers/time-parser';
 
 export const meta: MonkeyUserScript = {
   name: 'Xhamster PervertMonkey',
-  version: '5.1.4',
+  version: '5.1.5',
   description:
     'Infinite scroll [optional], Filter by Title, Duration and Watched/Unwatched. Sort by Duration and Views',
   match: ['https://*.xhamster.com/*', 'https://*.xhamster.*/*'],
