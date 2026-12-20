@@ -13,7 +13,8 @@
 // @match        https://x-x-x.video/*
 // @match        https://x-x-x.tube/*
 // @match        https://*.extreme.adult/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.32/dist/core/pervertmonkey.core.umd.js
+// @match        https://xxxfans.tube/*
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.33/dist/core/pervertmonkey.core.umd.js
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-idle
@@ -26,8 +27,8 @@ var ___utils = ___core;
 (function(___core, ___utils) {
 	"use strict";
 	new ___core.Rules({
-		containerSelector: ".thumbs-videos,.thumb-holder,.thumbs",
-		thumbs: { selector: ".item.thumb" },
+		containerSelector: ".thumbs-videos,.thumb-holder,.thumbs,.thumbs,div:has(.col):has(.thumb)",
+		thumbs: { selector: ".item.thumb,.col:has(.thumb)" },
 		thumb: { strategy: "auto-text" },
 		thumbImg: { selector: "data-original" },
 		schemeOptions: [

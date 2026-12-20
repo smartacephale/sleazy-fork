@@ -2290,14 +2290,15 @@ function getSelectorFnsFromScheme(xs) {
 	}).filter((k) => k in defaultDataFilterFns);
 }
 // src/core/parsers/pagination-parser/pagination-strategies/PaginationStrategy.ts
-var PaginationStrategy = class {
+var PaginationStrategy = class PaginationStrategy {
+	static defaultDataparamSelector = "[data-parameters*='from'],[data-parameters*='page']";
 	doc = document;
 	url;
 	paginationSelector = ".pagination";
 	searchParamSelector = "page";
 	static _pathnameSelector = /\/(page\/)?\d+\/?$/;
 	pathnameSelector = /\/(\d+)\/?$/;
-	dataparamSelector = "[data-parameters *= from]";
+	dataparamSelector = PaginationStrategy.defaultDataparamSelector;
 	overwritePaginationLast;
 	offsetMin = 1;
 	constructor(options) {
@@ -2325,21 +2326,21 @@ var PaginationStrategy = class {
 };
 // src/core/parsers/pagination-parser/pagination-strategies/PaginationStrategyDataParams.ts
 var PaginationStrategyDataParams = class extends PaginationStrategy {
+	dataSelector = /[from|page]\w*:(\d+)/;
+	tryParseOffset(l) {
+		const v = l.getAttribute("data-parameters")?.match(new RegExp(this.dataSelector.source))?.[1] || this.offsetMin.toString();
+		return parseInt(v);
+	}
 	getPaginationLast() {
 		const links = this.getPaginationElement()?.querySelectorAll(this.dataparamSelector);
-		const pages = Array.from(links || [], (l) => {
-			const v = l.getAttribute("data-parameters")?.match(/from\w*:(\d+)/)?.[1] || this.offsetMin.toString();
-			return parseInt(v);
-		});
+		const pages = Array.from(links || [], (l) => this.tryParseOffset(l));
 		const lastPage = Math.max(...pages, this.offsetMin);
 		if (this.overwritePaginationLast) return this.overwritePaginationLast(lastPage);
 		return lastPage;
 	}
 	getPaginationOffset() {
-		const link = this.getPaginationElement()?.querySelector(".prev[data-parameters *= from], .prev [data-parameters *= from]");
-		if (!link) return this.offsetMin;
-		const v = link.getAttribute("data-parameters")?.match(/from\w*:(\d+)/)?.[1] || this.offsetMin.toString();
-		return parseInt(v);
+		const link = this.getPaginationElement()?.querySelector(this.dataparamSelector);
+		return link ? this.tryParseOffset(link) : this.offsetMin;
 	}
 	getPaginationUrlGenerator() {
 		const url = new URL(this.url.href);
@@ -2355,7 +2356,7 @@ var PaginationStrategyDataParams = class extends PaginationStrategy {
 		});
 		const paginationUrlGenerator = (n) => {
 			Object.keys(attrs).forEach((k) => {
-				k.includes("from") && url.searchParams.set(k, n.toString());
+				(k.includes("from") || k.includes("page")) && url.searchParams.set(k, n.toString());
 			});
 			url.searchParams.set("_", Date.now().toString());
 			return url.href;
@@ -2363,7 +2364,7 @@ var PaginationStrategyDataParams = class extends PaginationStrategy {
 		return paginationUrlGenerator;
 	}
 	static testLinks(doc = document) {
-		return Array.from(doc.querySelectorAll("[data-parameters *= from]")).length > 0;
+		return doc.querySelector(this.defaultDataparamSelector) !== null;
 	}
 };
 // node_modules/urlpattern-polyfill/dist/urlpattern.js

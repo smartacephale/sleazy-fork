@@ -11,7 +11,7 @@
 // @source       https://github.com/smartacephale/sleazy-fork
 // @supportURL   https://github.com/smartacephale/sleazy-fork/issues
 // @match        https://www.javdatabase.com/*
-// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.32/dist/core/pervertmonkey.core.umd.js
+// @require      https://cdn.jsdelivr.net/npm/pervert-monkey@1.0.33/dist/core/pervertmonkey.core.umd.js
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -34,6 +34,22 @@ var ___utils = ___core;
 		{
 			name: "javxxx.me",
 			url: (u) => `https://www.javxxx.me/search/${u}/`
+		},
+		{
+			name: "jav.guru",
+			url: (u) => `https://jav.guru/?s=${u}`
+		},
+		{
+			name: "jav.guru",
+			url: (u) => `https://jav.guru/?s=${u}`
+		},
+		{
+			name: "duckduckgo.com",
+			url: (u) => `https://duckduckgo.com/?q=${u}+jav&ia=web`
+		},
+		{
+			name: "highporn.net",
+			url: (u) => `https://highporn.net/search/videos?search_query=${u}`
 		}
 	];
 	function createLinks(name) {

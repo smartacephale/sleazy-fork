@@ -1,9 +1,9 @@
-import { from } from 'ix/asynciterable';
-import { concatMap, flatMap, map, takeWhile } from 'ix/asynciterable/operators';
-import { LSKDB } from 'lskdb';
-import type { MonkeyUserScript } from 'vite-plugin-monkey';
-import { GM_addStyle, unsafeWindow } from '$';
-import { getPaginationStrategy, InfiniteScroller, Rules } from '../../core';
+import { from } from "ix/asynciterable";
+import { concatMap, flatMap, map, takeWhile } from "ix/asynciterable/operators";
+import { LSKDB } from "lskdb";
+import type { MonkeyUserScript } from "vite-plugin-monkey";
+import { GM_addStyle, unsafeWindow } from "$";
+import { getPaginationStrategy, InfiniteScroller, Rules } from "../../core";
 import {
   circularShift,
   downloader,
@@ -17,14 +17,14 @@ import {
   range,
   replaceElementTag,
   Tick,
-} from '../../utils';
+} from "../../utils";
 
 export const meta: MonkeyUserScript = {
-  name: 'ThisVid.com PervertMonkey',
-  version: '8.0.26',
+  name: "ThisVid.com PervertMonkey",
+  version: "8.0.26",
   description:
-    'Infinite scroll [optional]. Preview for private videos. Filter by Title, Duration, Quality and Public/Private. Sort by Duration and Views. Private/Public feed of friends uploads. Check access to private vids. Mass friend request button. Sorts messages. Download button 📼',
-  match: ['https://*.thisvid.com/*'],
+    "Infinite scroll [optional]. Preview for private videos. Filter by Title, Duration, Quality and Public/Private. Sort by Duration and Views. Private/Public feed of friends uploads. Check access to private vids. Mass friend request button. Sorts messages. Download button 📼",
+  match: ["https://*.thisvid.com/*"],
 };
 
 const $ = (unsafeWindow as any).$;
@@ -38,22 +38,22 @@ const IS_MESSAGES_PAGE = /^\/my_messages\//.test(location.pathname);
 const IS_PLAYLIST = /^\/playlist\/\d+\//.test(location.pathname);
 const IS_VIDEO_PAGE = /^\/videos\//.test(location.pathname);
 const IS_MY_WALL = /^\/my_wall\//.test(location.pathname);
-const MY_ID = (document.querySelector('[target="_self"]') as HTMLAnchorElement)?.href.match(
-  /\/(\d+)\//,
-)?.[1];
+const MY_ID = (
+  document.querySelector('[target="_self"]') as HTMLAnchorElement
+)?.href.match(/\/(\d+)\//)?.[1];
 const LOGGED_IN = !!MY_ID;
 const IS_MY_MEMBER_PAGE =
-  LOGGED_IN && !!document.querySelector('.my-avatar') && IS_MEMBER_PAGE;
+  LOGGED_IN && !!document.querySelector(".my-avatar") && IS_MEMBER_PAGE;
 const IS_OTHER_MEMBER_PAGE = !IS_MY_MEMBER_PAGE && IS_MEMBER_PAGE;
 const IS_MEMBER_FRIEND =
   IS_OTHER_MEMBER_PAGE &&
-  (document.querySelector('.case-left') as HTMLElement)?.innerText.includes(
-    'is in your friends',
+  (document.querySelector(".case-left") as HTMLElement)?.innerText.includes(
+    "is in your friends",
   );
 
 function fixContainersDuplication() {
   const containers = document.querySelectorAll<HTMLElement>(
-    'div:has(> .tumbpu[title]):not(.thumbs-photo), div:has(> .thumb-holder)',
+    "div:has(> .tumbpu[title]):not(.thumbs-photo), div:has(> .thumb-holder)",
   );
 
   if (containers.length < 2 || getCommonParents(containers).length > 1) return;
@@ -70,23 +70,23 @@ function fixContainersDuplication() {
 fixContainersDuplication();
 
 function fixPlaylistThumbUrl(src: string) {
-  return src.replace(/playlist\/\d+\/video/, () => 'videos');
+  return src.replace(/playlist\/\d+\/video/, () => "videos");
 }
 
 function getImgData(thumb: HTMLElement) {
-  const img = thumb.querySelector('img') as HTMLImageElement;
-  const privateThumb = thumb.querySelector('.private') as HTMLElement;
+  const img = thumb.querySelector("img") as HTMLImageElement;
+  const privateThumb = thumb.querySelector(".private") as HTMLElement;
 
-  let imgSrc = img?.getAttribute('data-original') as string;
+  let imgSrc = img?.getAttribute("data-original") as string;
 
   if (privateThumb) {
     imgSrc = parseCssUrl(privateThumb.style.background);
-    privateThumb.removeAttribute('style');
+    privateThumb.removeAttribute("style");
   }
 
-  img.removeAttribute('data-original');
-  img.removeAttribute('data-cnt');
-  img.classList.remove('lazy-load');
+  img.removeAttribute("data-original");
+  img.removeAttribute("data-cnt");
+  img.classList.remove("lazy-load");
 
   return { img, imgSrc };
 }
@@ -94,38 +94,45 @@ function getImgData(thumb: HTMLElement) {
 const defaultRulesConfig: RulesConfig = {
   thumbs: {
     selector:
-      'div:has(> .tumbpu[title]):not(.thumbs-photo) > .tumbpu[title], .thumb-holder',
+      "div:has(> .tumbpu[title]):not(.thumbs-photo) > .tumbpu[title], .thumb-holder",
   },
   thumb: {
     selectors: {
-      title: '.title',
-      duration: '.duration',
-      private: { selector: '.private', type: 'boolean' },
-      hd: { selector: '.quality', type: 'boolean' },
-      views: { selector: '.view', type: 'number' },
+      title: ".title",
+      duration: ".duration",
+      private: { selector: ".private", type: "boolean" },
+      hd: { selector: ".quality", type: "boolean" },
+      views: { selector: ".view", type: "number" },
     },
   },
   thumbImg: { getImgData },
   containerSelectorLast:
-    'div:has(> .tumbpu[title]):not(.thumbs-photo), div:has(> .thumb-holder), .thumbs-items',
+    "div:has(> .tumbpu[title]):not(.thumbs-photo), div:has(> .thumb-holder), .thumbs-items",
   animatePreview,
   schemeOptions: [
-    'Title Filter',
-    'Duration Filter',
-    'Privacy Filter',
-    'HD Filter',
-    'Sort By',
-    'Badge',
+    "Title Filter",
+    "Duration Filter",
+    "Privacy Filter",
+    "HD Filter",
+    "Sort By",
+    "Badge",
     {
-      title: 'Advanced',
-      content: [{ autoRequestAccess: false, label: 'check access sends friend requests' }],
+      title: "Advanced",
+      content: [
+        {
+          autoRequestAccess: false,
+          label: "check access sends friend requests",
+        },
+      ],
     },
   ],
-  thumbsGrabStrategy: 'all-in-all',
+  thumbsGrabStrategy: "all-in-all",
 };
 
 const config: RulesConfig =
-  IS_MY_MEMBER_PAGE || IS_MY_WALL ? await createPrivateFeed() : defaultRulesConfig;
+  IS_MY_MEMBER_PAGE || IS_MY_WALL
+    ? await createPrivateFeed()
+    : defaultRulesConfig;
 
 const rules = new Rules(config);
 
@@ -138,7 +145,7 @@ GM_addStyle(`
   .friendProfile { background: radial-gradient(circle, rgb(28, 42, 50) 48%, rgb(0, 0, 0) 100%) !important; }
   `);
 
-function friend(id: string, message = '') {
+function friend(id: string, message = "") {
   return fetch(
     `https://thisvid.com/members/${id}/?action=add_to_friends_complete&function=get_block&block_id=member_profile_view_view_profile&format=json&mode=async&message=${message}`,
   );
@@ -146,27 +153,29 @@ function friend(id: string, message = '') {
 
 function acceptFriendship(id: string | number) {
   const body = objectToFormData({
-    action: 'confirm_add_to_friends',
-    function: 'get_block',
-    block_id: 'member_profile_view_view_profile',
-    confirm: '',
-    format: 'json',
-    mode: 'async',
+    action: "confirm_add_to_friends",
+    function: "get_block",
+    block_id: "member_profile_view_view_profile",
+    confirm: "",
+    format: "json",
+    mode: "async",
   });
   const url = `https://thisvid.com/members/${id}/`;
-  return fetch(url, { body, method: 'post' });
+  return fetch(url, { body, method: "post" });
 }
 
 async function getMemberFriends(
   memberId: string,
-  by?: 'activity' | 'popularity',
+  by?: "activity" | "popularity",
 ): Promise<AsyncGenerator<string>> {
   const { friendsCount } = await getMemberData(memberId);
   const offset = Math.ceil(friendsCount / 24);
 
   let friendsURL = `https://thisvid.com/members/${memberId}/friends/`;
-  if (by === 'activity') friendsURL = 'https://thisvid.com/my_friends_by_activity/';
-  if (by === 'popularity') friendsURL = 'https://thisvid.com/my_friends_by_popularity/';
+  if (by === "activity")
+    friendsURL = "https://thisvid.com/my_friends_by_activity/";
+  if (by === "popularity")
+    friendsURL = "https://thisvid.com/my_friends_by_popularity/";
 
   async function* g() {
     for (const o of range(offset)) {
@@ -181,8 +190,10 @@ async function getMemberFriends(
 }
 
 function getMembers(e: HTMLElement) {
-  const friendsList = e.querySelector('#list_members_friends_items') || e;
-  return Array.from(friendsList.querySelectorAll<HTMLAnchorElement>('.tumbpu') || [])
+  const friendsList = e.querySelector("#list_members_friends_items") || e;
+  return Array.from(
+    friendsList.querySelectorAll<HTMLAnchorElement>(".tumbpu") || [],
+  )
     .map((e) => e.href.match(/\d+/)?.[0] as string)
     .filter((_) => _);
 }
@@ -202,7 +213,7 @@ async function friendMemberFriends(orientationFilter?: string) {
           if (
             uploadedPrivate > 0 &&
             (orientation === orientationFilter ||
-              (orientationFilter === 'Straight' && orientation === 'Lesbian'))
+              (orientationFilter === "Straight" && orientation === "Lesbian"))
           ) {
             await friend(fid);
           }
@@ -214,33 +225,37 @@ async function friendMemberFriends(orientationFilter?: string) {
 
 function initFriendship() {
   GM_addStyle(
-    '.buttons {display: flex; flex-wrap: wrap} .buttons button, .buttons a {align-self: center; padding: 4px; margin: 5px;}',
+    ".buttons {display: flex; flex-wrap: wrap} .buttons button, .buttons a {align-self: center; padding: 4px; margin: 5px;}",
   );
 
   const buttons = [
-    { color: '#ff7194', orientation: undefined },
-    { color: '#ba71ff', orientation: 'Straight' },
-    { color: '#46baff', orientation: 'Gay' },
-    { color: '#4ebaaf', orientation: 'Bisexual' },
+    { color: "#ff7194", orientation: undefined },
+    { color: "#ba71ff", orientation: "Straight" },
+    { color: "#46baff", orientation: "Gay" },
+    { color: "#4ebaaf", orientation: "Bisexual" },
   ] as const;
 
   buttons.forEach((b) => {
     const button = parseHtml(
-      `<button style="background: radial-gradient(red, ${b.color});">friend ${b.orientation || 'everyone'}</button>`,
+      `<button style="background: radial-gradient(red, ${b.color});">friend ${b.orientation || "everyone"}</button>`,
     );
-    document.querySelector('.buttons')?.append(button);
-    button.addEventListener('click', (e: PointerEvent) => handleClick(e, b.orientation), {
-      once: true,
-    });
+    document.querySelector(".buttons")?.append(button);
+    button.addEventListener(
+      "click",
+      (e: PointerEvent) => handleClick(e, b.orientation),
+      {
+        once: true,
+      },
+    );
   });
 
   function handleClick(e: PointerEvent, orientationFilter?: string) {
     const button = e.target as HTMLElement;
-    button.style.background = 'radial-gradient(#ff6114, #5babc4)';
-    button.innerText = 'processing requests';
+    button.style.background = "radial-gradient(#ff6114, #5babc4)";
+    button.innerText = "processing requests";
     friendMemberFriends(orientationFilter).then(() => {
-      button.style.background = 'radial-gradient(blue, lightgreen)';
-      button.innerText = 'friend requests sent';
+      button.style.background = "radial-gradient(blue, lightgreen)";
+      button.innerText = "friend requests sent";
     });
   }
 }
@@ -254,36 +269,42 @@ type MemberData = {
 };
 
 async function getMemberData(id: string) {
-  const url = id.includes('member') ? id : `/members/${id}/`;
+  const url = id.includes("member") ? id : `/members/${id}/`;
   const doc = await fetchHtml(url);
   const data: Partial<MemberData> = {};
 
-  doc.querySelectorAll<HTMLElement>('.profile span').forEach((s) => {
-    if (s.innerText.includes('Name:')) {
+  doc.querySelectorAll<HTMLElement>(".profile span").forEach((s) => {
+    if (s.innerText.includes("Name:")) {
       data.name = (s.firstElementChild as HTMLElement)?.innerText as string;
     }
-    if (s.innerText.includes('Orientation:')) {
-      data.orientation = (s.firstElementChild as HTMLElement)?.innerText as string;
+    if (s.innerText.includes("Orientation:")) {
+      data.orientation = (s.firstElementChild as HTMLElement)
+        ?.innerText as string;
     }
   });
 
   data.uploadedPublic = querySelectorLastNumber(
-    '.headline:has(+ #list_videos_public_videos_items) span',
+    ".headline:has(+ #list_videos_public_videos_items) span",
     doc,
   );
   data.uploadedPrivate = querySelectorLastNumber(
-    '.headline:has(+ #list_videos_private_videos_items) span',
+    ".headline:has(+ #list_videos_private_videos_items) span",
     doc,
   );
-  data.friendsCount = querySelectorLastNumber('#list_members_friends span', doc);
+  data.friendsCount = querySelectorLastNumber(
+    "#list_members_friends span",
+    doc,
+  );
 
   return data as MemberData;
 }
 
 function requestAccessVideoPage() {
-  const holder = document.querySelector('.video-holder > p');
+  const holder = document.querySelector(".video-holder > p");
   if (holder) {
-    const uploader = (document.querySelector('a.author') as HTMLAnchorElement).href
+    const uploader = (
+      document.querySelector("a.author") as HTMLAnchorElement
+    ).href
       .match(/\d+/)
       ?.at(-1);
     const button = parseHtml(
@@ -295,26 +316,25 @@ function requestAccessVideoPage() {
 
 const requestPrivateAccess = (e: PointerEvent, memberid: string) => {
   e.preventDefault();
-  friend(memberid, '');
-  (e.target as HTMLElement).innerText = (e.target as HTMLElement).innerText.replace(
-    '🚑',
-    '🍆',
-  );
+  friend(memberid, "");
+  (e.target as HTMLElement).innerText = (
+    e.target as HTMLElement
+  ).innerText.replace("🚑", "🍆");
 };
 
 Object.assign(unsafeWindow, { requestPrivateAccess });
 
 async function checkPrivateVideoAccess(url: string) {
   const html = await fetchHtml(url);
-  const holder = html.querySelector('.video-holder > p');
+  const holder = html.querySelector(".video-holder > p");
 
   const access = !holder;
 
   const uploaderEl = (
-    holder ? holder.querySelector('a') : html.querySelector('a.author')
+    holder ? holder.querySelector("a") : html.querySelector("a.author")
   ) as HTMLAnchorElement;
 
-  if (!uploaderEl) return { access: false, uploaderURL: '' };
+  if (!uploaderEl) return { access: false, uploaderURL: "" };
 
   const uploaderURL = uploaderEl.href.match(/\d+/)?.at(-1) as string;
   const uploaderName = uploaderEl.innerText;
@@ -329,7 +349,7 @@ async function checkPrivateVideoAccess(url: string) {
 function getUncheckedPrivateThumbs(html = document) {
   return [
     ...html.querySelectorAll<HTMLAnchorElement | HTMLElement>(
-      '.tumbpu:has(.private):not(.haveNoAccess,.haveAccess), .thumb-holder:has(.private):not(.haveNoAccess,.haveAccess)',
+      ".tumbpu:has(.private):not(.haveNoAccess,.haveAccess), .thumb-holder:has(.private):not(.haveNoAccess,.haveAccess)",
     ),
   ];
 }
@@ -338,14 +358,17 @@ const uploadersChecked = new Set();
 
 async function requestAccess() {
   const checkAccess = async (thumb: HTMLElement | HTMLAnchorElement) => {
-    const url = (thumb.querySelector('a')?.href ||
+    const url = (thumb.querySelector("a")?.href ||
       (thumb as HTMLAnchorElement)?.href) as string;
     const { access, uploaderURL } = await checkPrivateVideoAccess(url);
 
-    thumb.classList.add(access ? 'haveAccess' : 'haveNoAccess');
-    if (access || uploaderURL === '') return;
+    thumb.classList.add(access ? "haveAccess" : "haveNoAccess");
+    if (access || uploaderURL === "") return;
 
-    if (rules.store.state.autoRequestAccess && !uploadersChecked.has(uploaderURL)) {
+    if (
+      rules.store.state.autoRequestAccess &&
+      !uploadersChecked.has(uploaderURL)
+    ) {
       acceptFriendship(uploaderURL);
       friend(uploaderURL);
     }
@@ -358,10 +381,10 @@ async function requestAccess() {
 
 const createDownloadButton = () =>
   downloader({
-    after: '.share_btn',
+    after: ".share_btn",
     buttonHtml:
       '<li><a href="#" style="text-decoration: none;font-size: 2rem;">📼</a></li>',
-    doBefore: () => $('.fp-ui').click(),
+    doBefore: () => $(".fp-ui").click(),
   });
 
 function animatePreview(_: HTMLElement) {
@@ -369,20 +392,21 @@ function animatePreview(_: HTMLElement) {
   $('img[alt!="Private"]').off();
 
   function iteratePreviewFrames(img: HTMLImageElement) {
-    img.src = (img.getAttribute('src') as string).replace(
+    img.src = (img.getAttribute("src") as string).replace(
       /(\d+)(?=\.jpg$)/,
       (_, n) => `${circularShift(parseInt(n), 6)}`,
     );
   }
 
-  const container = document.querySelector<HTMLElement>('.content') || document.body;
+  const container =
+    document.querySelector<HTMLElement>(".content") || document.body;
 
   OnHover.create(
     container,
-    'div:has(> .tumbpu[title]):not(.thumbs-photo) > .tumbpu[title], .thumb-holder',
+    "div:has(> .tumbpu[title]):not(.thumbs-photo) > .tumbpu[title], .thumb-holder",
     (target) => {
-      const img = target.querySelector('img') as HTMLImageElement;
-      const orig = img.getAttribute('src') as string;
+      const img = target.querySelector("img") as HTMLImageElement;
+      const orig = img.getAttribute("src") as string;
       if (!orig) return;
 
       tick.start(
@@ -397,9 +421,9 @@ function animatePreview(_: HTMLElement) {
   );
 }
 
-async function getMemberVideos(id: string, type = 'private') {
+async function getMemberVideos(id: string, type = "private") {
   const { uploadedPrivate, uploadedPublic, name } = await getMemberData(id);
-  const videosCount = type === 'private' ? uploadedPrivate : uploadedPublic;
+  const videosCount = type === "private" ? uploadedPrivate : uploadedPublic;
 
   const url = new URL(`https://thisvid.com/members/${id}/${type}_videos/`);
   const doc = (await fetchHtml(url.href)) as unknown as Document;
@@ -413,15 +437,15 @@ async function getMemberVideos(id: string, type = 'private') {
 }
 
 function createPrivateFeedButton() {
-  const container = document.querySelectorAll('.sidebar ul')[1];
+  const container = document.querySelectorAll(".sidebar ul")[1];
 
   const links = [
-    { hov: '#private_feed', text: 'My Private Feed' },
-    { hov: '#private_feed_popularity', text: 'My Private Feed by Popularity' },
-    { hov: '#private_feed_activity', text: 'My Private Feed by Activity' },
-    { hov: '#public_feed', text: 'My Public Feed' },
-    { hov: '#public_feed_popularity', text: 'My Public Feed by Popularity' },
-    { hov: '#public_feed_activity', text: 'My Public Feed by Activity' },
+    { hov: "#private_feed", text: "My Private Feed" },
+    { hov: "#private_feed_popularity", text: "My Private Feed by Popularity" },
+    { hov: "#private_feed_activity", text: "My Private Feed by Activity" },
+    { hov: "#public_feed", text: "My Public Feed" },
+    { hov: "#public_feed_popularity", text: "My Public Feed by Popularity" },
+    { hov: "#public_feed_activity", text: "My Public Feed by Activity" },
   ];
 
   const fragment = document.createDocumentFragment();
@@ -437,21 +461,23 @@ function createPrivateFeedButton() {
 
 async function createPrivateFeed() {
   createPrivateFeedButton();
-  if (!location.hash.includes('feed')) return defaultRulesConfig;
-  const isPubKey = window.location.hash.includes('public_feed') ? 'public' : 'private';
-  const sortByFeed = window.location.hash.includes('activity')
-    ? 'activity'
-    : window.location.hash.includes('popularity')
-      ? 'popularity'
+  if (!location.hash.includes("feed")) return defaultRulesConfig;
+  const isPubKey = window.location.hash.includes("public_feed")
+    ? "public"
+    : "private";
+  const sortByFeed = window.location.hash.includes("activity")
+    ? "activity"
+    : window.location.hash.includes("popularity")
+      ? "popularity"
       : undefined;
 
   const container = parseHtml('<div class="thumbs-items"></div>');
   const ignored = parseHtml('<div class="ignored"><h2>IGNORED:</h2></div>');
 
   const containerParent = document.querySelector(
-    '.main > .container > .content',
+    ".main > .container > .content",
   ) as HTMLElement;
-  containerParent.innerHTML = '';
+  containerParent.innerHTML = "";
   containerParent?.nextElementSibling?.remove();
   containerParent.append(container);
   container.before(ignored);
@@ -486,7 +512,7 @@ async function createPrivateFeed() {
         videosCount: number,
         id: string,
       ) => void,
-      private type = 'private',
+      private type = "private",
       private by: Parameters<typeof getMemberFriends>[1] = undefined,
     ) {}
 
@@ -498,12 +524,11 @@ async function createPrivateFeed() {
           if (index < this.offset) return from([]);
           this.offset = index;
 
-          const { memberVideosGenerator, name, videosCount } = await getMemberVideos(
-            mid,
-            this.type,
-          );
+          const { memberVideosGenerator, name, videosCount } =
+            await getMemberVideos(mid, this.type);
 
-          if (lskdb.hasKey(mid) || videosCount < this.minVideoCount) return from([]);
+          if (lskdb.hasKey(mid) || videosCount < this.minVideoCount)
+            return from([]);
 
           this.memberGeneratorCallback?.(name, videosCount, mid);
 
@@ -538,19 +563,21 @@ async function createPrivateFeed() {
   const ignoredMembers = lskdb.getAllKeys();
   ignoredMembers.forEach((im) => {
     document
-      .querySelector('.ignored')
+      .querySelector(".ignored")
       ?.append(
-        parseHtml(`<button id="#ir-${im}" onClick="unignore(event)">${im} 🗡</button>`),
+        parseHtml(
+          `<button id="#ir-${im}" onClick="unignore(event)">${im} 🗡</button>`,
+        ),
       );
   });
 
   const skip = (n: number) => {
     feedGenerator.skip(n);
-    (document.querySelector('.thumbs-items') as HTMLElement).innerHTML = '';
+    (document.querySelector(".thumbs-items") as HTMLElement).innerHTML = "";
   };
 
   const hideMemberVideos = (e: PointerEvent, ignore = true) => {
-    const container = (e.target as HTMLElement)?.closest('div') as HTMLElement;
+    const container = (e.target as HTMLElement)?.closest("div") as HTMLElement;
     let id = container.id;
     feedGenerator.skip(1);
 
@@ -569,7 +596,7 @@ async function createPrivateFeed() {
       const btn = parseHtml(
         `<button id="irm-${id}" onClick="unignore(event)">${id} X</button>`,
       );
-      document.querySelector('.ignored')?.append(btn);
+      document.querySelector(".ignored")?.append(btn);
       lskdb.setKey(id);
     }
   };
@@ -581,7 +608,8 @@ async function createPrivateFeed() {
     target.remove();
   };
 
-  const filterMinVideoCount = (n: number) => feedGenerator.filterMinVideoCount(n);
+  const filterMinVideoCount = (n: number) =>
+    feedGenerator.filterMinVideoCount(n);
 
   Object.assign(unsafeWindow, { unignore, hideMemberVideos });
 
@@ -589,29 +617,29 @@ async function createPrivateFeed() {
 
   const rulesConfig: RulesConfig = Object.assign(defaultRulesConfig, {
     containerSelector: () => container,
-    intersectionObservableSelector: '.footer',
+    intersectionObservableSelector: ".footer",
     customGenerator,
     paginationStrategyOptions: {
       getPaginationLast: () => friendsCount,
-      paginationSelector: '.footer',
+      paginationSelector: ".footer",
     },
     schemeOptions: [
-      'Title Filter',
-      'Duration Filter',
-      'Privacy Filter',
-      'Badge',
+      "Title Filter",
+      "Duration Filter",
+      "Privacy Filter",
+      "Badge",
       {
-        title: 'Feed Controls',
+        title: "Feed Controls",
         content: [
-          { 'skip 10': () => skip(10) },
-          { 'skip 100': () => skip(100) },
-          { 'skip 1000': () => skip(1000) },
-          { 'filter >10': () => filterMinVideoCount(10) },
-          { 'filter >25': () => filterMinVideoCount(25) },
-          { 'filter >100': () => filterMinVideoCount(100) },
+          { "skip 10": () => skip(10) },
+          { "skip 100": () => skip(100) },
+          { "skip 1000": () => skip(1000) },
+          { "filter >10": () => filterMinVideoCount(10) },
+          { "filter >25": () => filterMinVideoCount(25) },
+          { "filter >100": () => filterMinVideoCount(100) },
         ],
       },
-      'Advanced',
+      "Advanced",
     ],
   } as RulesConfig);
 
@@ -626,39 +654,43 @@ function deleteMsg(id: string) {
 
 async function clearMessages() {
   const sortMsgs = (doc: Document | HTMLElement) => {
-    doc.querySelectorAll<HTMLElement>('.entry').forEach((e) => {
+    doc.querySelectorAll<HTMLElement>(".entry").forEach((e) => {
       const id = e.querySelector<HTMLInputElement>('input[name="delete[]"]')
         ?.value as string;
-      const msg = e.querySelector<HTMLElement>('.user-comment')?.innerText as string;
+      const msg = e.querySelector<HTMLElement>(".user-comment")
+        ?.innerText as string;
 
       if (/has confirmed|declined your|has removed/g.test(msg)) deleteMsg(id);
     });
   };
 
   await Promise.all(
-    Array.from({ length: rules.paginationStrategy.getPaginationLast() }, (_, i) =>
-      fetchHtml(`https://thisvid.com/my_messages/inbox/${i + 1}/`).then((html) =>
-        sortMsgs(html),
-      ),
+    Array.from(
+      { length: rules.paginationStrategy.getPaginationLast() },
+      (_, i) =>
+        fetchHtml(`https://thisvid.com/my_messages/inbox/${i + 1}/`).then(
+          (html) => sortMsgs(html),
+        ),
     ),
   );
 }
 
 function clearMessagesButton() {
-  const btn = parseHtml('<button>clear messages</button>');
-  btn.addEventListener('click', clearMessages);
-  document.querySelector('.headline')?.append(btn);
+  const btn = parseHtml("<button>clear messages</button>");
+  btn.addEventListener("click", clearMessages);
+  document.querySelector(".headline")?.append(btn);
 }
 
 function highlightMessages() {
-  document.querySelectorAll<HTMLElement>('.entry').forEach((entry) => {
-    const memberUrl = entry.querySelector<HTMLAnchorElement>('a')?.href as string;
+  document.querySelectorAll<HTMLElement>(".entry").forEach((entry) => {
+    const memberUrl = entry.querySelector<HTMLAnchorElement>("a")
+      ?.href as string;
     getMemberData(memberUrl).then(({ uploadedPublic, uploadedPrivate }) => {
       if (uploadedPrivate > 0) {
-        const success = !entry.innerText.includes('has declined');
-        entry.classList.add(success ? 'success' : 'failure');
+        const success = !entry.innerText.includes("has declined");
+        entry.classList.add(success ? "success" : "failure");
       }
-      (entry.querySelector('.user-comment p') as HTMLElement).innerText +=
+      (entry.querySelector(".user-comment p") as HTMLElement).innerText +=
         `  |  videos: ${uploadedPublic} public, ${uploadedPrivate} private`;
     });
   });
@@ -666,7 +698,7 @@ function highlightMessages() {
 
 if (LOGGED_IN) {
   rules.store.eventSubject.subscribe((x) => {
-    if (x.includes('check access')) {
+    if (x.includes("check access")) {
       requestAccess();
     }
   });
@@ -687,14 +719,14 @@ if (IS_OTHER_MEMBER_PAGE) {
 }
 
 if (IS_MEMBER_FRIEND) {
-  document.querySelector('.profile')?.classList.add('friendProfile');
+  document.querySelector(".profile")?.classList.add("friendProfile");
 }
 
 if (IS_PLAYLIST) {
   const videoUrl = fixPlaylistThumbUrl(location.pathname) as string;
   const desc = document.querySelector(
-    '.tools-left > li:nth-child(4) > .title-description',
+    ".tools-left > li:nth-child(4) > .title-description",
   ) as HTMLElement;
-  const link = replaceElementTag(desc, 'a') as HTMLAnchorElement;
+  const link = replaceElementTag(desc, "a") as HTMLAnchorElement;
   link.href = videoUrl;
 }

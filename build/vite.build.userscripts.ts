@@ -1,68 +1,59 @@
-import { readdirSync, statSync } from 'node:fs';
-import { basename, dirname, extname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { build } from 'vite';
-import monkey, { type MonkeyUserScript } from 'vite-plugin-monkey';
-import pkg from '../package.json' with { type: 'json' };
-import defaultMeta from '../src/userscripts/meta.json' with { type: 'json' };
-import { setIcon } from './utils/attach-scripts-icons.ts';
-import { injectCodeIntoUserscript } from './utils/code-injection.ts';
-import { getScriptMetaData } from './utils/get-script-metadata.ts';
-import { incrementUserscriptsVersions } from './utils/increment-scripts-versions.ts';
+import { readdirSync } from "node:fs";
+import { basename, extname, resolve } from "node:path";
+import { build } from "vite";
+import monkey, { type MonkeyUserScript } from "vite-plugin-monkey";
+import pkg from "../package.json" with { type: "json" };
+import defaultMeta from "../src/userscripts/meta.json" with { type: "json" };
+import { setIcon } from "./utils/attach-scripts-icons.ts";
+import { injectCodeIntoUserscript } from "./utils/code-injection.ts";
+import { getScriptMetaData } from "./utils/get-script-metadata.ts";
+import { incrementUserscriptsVersions } from "./utils/increment-scripts-versions.ts";
 
 const { version } = pkg;
 
-const args = process.argv.slice(2);
-
-if (args.includes('--inc')) {
+if (Bun.argv.slice(2).includes("--inc")) {
   incrementUserscriptsVersions();
 }
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
 const runBuild = async () => {
-  const dir = resolve(__dirname, '../src/userscripts/scripts');
-  const files = readdirSync(dir);
+  const dir = resolve(import.meta.dir, "../src/userscripts/scripts");
+  const entries = readdirSync(dir, { withFileTypes: true });
 
-  for (const file of files) {
-    const filePath = resolve(dir, file);
-    if (statSync(filePath).isDirectory() || !file.endsWith('.ts')) continue;
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith(".ts")) continue;
 
-    const fileName = basename(file, extname(file));
+    const filePath = resolve(dir, entry.name);
+    const fileName = basename(entry.name, extname(entry.name));
 
     try {
       const meta = await getScriptMetaData(filePath);
-      const userscript = {
+      const userscript: MonkeyUserScript = {
         ...(defaultMeta as MonkeyUserScript),
         ...meta,
       };
 
       setIcon(userscript);
-
-      Object.assign(userscript, {
-        require: [
-          `https://cdn.jsdelivr.net/npm/pervert-monkey@${version}/dist/core/pervertmonkey.core.umd.js`,
-        ],
-      });
+      userscript.require = [
+        `https://cdn.jsdelivr.net/npm/pervert-monkey@${version}/dist/core/pervertmonkey.core.umd.js`,
+      ];
 
       await build({
         configFile: false,
         build: {
-          target: 'esnext',
+          target: "esnext",
           minify: false,
           emptyOutDir: false,
-          outDir: 'dist/userscripts',
+          outDir: "dist/userscripts",
           rollupOptions: {
             output: {
-              format: 'esm',
+              format: "esm",
             },
           },
           rolldownOptions: {
             output: {
               comments: false,
-            }
-          }
+            },
+          },
         },
         plugins: [
           monkey({
@@ -71,8 +62,8 @@ const runBuild = async () => {
             build: {
               fileName: `${fileName}.user.js`,
               externalGlobals: {
-                '../../utils': ['', ''],
-                '../../core': ['', ''],
+                "../../utils": ["", ""],
+                "../../core": ["", ""],
               },
             },
           }),
@@ -84,7 +75,7 @@ const runBuild = async () => {
 
       injectCodeIntoUserscript(outputPath, coreInjection);
     } catch (err) {
-      console.error(`❌ Failed to build ${file}:`, err);
+      console.error(`❌ Failed to build ${entry.name}:`, err);
     }
   }
 };

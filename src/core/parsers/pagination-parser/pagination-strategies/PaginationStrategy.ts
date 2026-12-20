@@ -1,13 +1,16 @@
 import { parseUrl } from "../../../../utils";
 
 export class PaginationStrategy {
+  protected static readonly defaultDataparamSelector =
+    "[data-parameters*='from'],[data-parameters*='page']";
+
   public doc = document;
   public url: URL;
-  public paginationSelector = '.pagination';
-  public searchParamSelector = 'page';
+  public paginationSelector = ".pagination";
+  public searchParamSelector = "page";
   public static _pathnameSelector = /\/(page\/)?\d+\/?$/;
   public pathnameSelector = /\/(\d+)\/?$/;
-  public dataparamSelector = '[data-parameters *= from]';
+  public dataparamSelector = PaginationStrategy.defaultDataparamSelector;
   public overwritePaginationLast?: (n: number, offset?: number) => number;
   public offsetMin = 1;
 

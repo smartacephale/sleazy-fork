@@ -1,21 +1,24 @@
-import type { MonkeyUserScript } from 'vite-plugin-monkey';
-import { Rules } from '../../core';
-import { exterminateVideo, OnHover, parseHtml } from '../../utils';
+import type { MonkeyUserScript } from "vite-plugin-monkey";
+import { Rules } from "../../core";
+import { exterminateVideo, OnHover, parseHtml } from "../../utils";
 
 export const meta: MonkeyUserScript = {
-  name: 'x-x-x.video PervertMonkey',
-  version: '1.0.2',
-  description: 'Infinite scroll [optional], Filter by Title and Duration, Sort by Duration',
+  name: "x-x-x.video PervertMonkey",
+  version: "1.0.2",
+  description:
+    "Infinite scroll [optional], Filter by Title and Duration, Sort by Duration",
   match: [
-    'https://x-x-x.video/*',
-    'https://x-x-x.tube/*',
-    'https://*.extreme.adult/*'
+    "https://x-x-x.video/*",
+    "https://x-x-x.tube/*",
+    "https://*.extreme.adult/*",
+    "https://xxxfans.tube/*",
   ],
 };
 
 const rules = new Rules({
-  containerSelector: ".thumbs-videos,.thumb-holder,.thumbs",
-  thumbs: { selector: ".item.thumb" },
+  containerSelector:
+    ".thumbs-videos,.thumb-holder,.thumbs,.thumbs,div:has(.col):has(.thumb)",
+  thumbs: { selector: ".item.thumb,.col:has(.thumb)" },
   thumb: { strategy: "auto-text" },
   thumbImg: { selector: "data-original" },
   schemeOptions: [
@@ -23,9 +26,9 @@ const rules = new Rules({
     "Duration Filter",
     "Sort By Duration",
     "Badge",
-    "Advanced"
+    "Advanced",
   ],
-  animatePreview
+  animatePreview,
 });
 
 function animatePreview(container: HTMLElement) {
@@ -42,7 +45,7 @@ function animatePreview(container: HTMLElement) {
 
   OnHover.create(container, ".item.thumb", (target) => {
     const img = target.querySelector<HTMLImageElement>("img");
-    const dataPreview = img?.getAttribute('data-preview') as string;
+    const dataPreview = img?.getAttribute("data-preview") as string;
     return createPreviewElement(dataPreview, img as HTMLElement);
   });
 }

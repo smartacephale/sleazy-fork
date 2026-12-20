@@ -17,6 +17,10 @@ const websites: Website[] = [
   { name: 'missav.ws', url: (u) => `https://missav.ws/en/search/${u}` },
   { name: 'javhdporn.net', url: (u) => `https://www.javhdporn.net/search/${u}/` },
   { name: 'javxxx.me', url: (u) => `https://www.javxxx.me/search/${u}/` },
+  { name: 'jav.guru', url: (u) => `https://jav.guru/?s=${u}` },
+  { name: 'jav.guru', url: (u) => `https://jav.guru/?s=${u}` },
+  { name: 'duckduckgo.com', url: (u) => `https://duckduckgo.com/?q=${u}+jav&ia=web` },
+  { name: 'highporn.net', url: (u) => `https://highporn.net/search/videos?search_query=${u}` }
 ];
 
 function createLinks(name: string) {

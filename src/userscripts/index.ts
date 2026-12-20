@@ -1,1 +1,1 @@
-import './scripts/xhamster';
+import './scripts/thisvid';

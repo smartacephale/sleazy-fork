@@ -13,7 +13,8 @@
     "strict": true,
     "noUnusedLocals": false,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "types": ["bun-types", "node"],
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*"],
 }
