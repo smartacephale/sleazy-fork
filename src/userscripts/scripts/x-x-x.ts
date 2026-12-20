@@ -4,7 +4,7 @@ import { exterminateVideo, OnHover, parseHtml } from "../../utils";
 
 export const meta: MonkeyUserScript = {
   name: "x-x-x.video PervertMonkey",
-  version: "1.0.2",
+  version: "1.0.3",
   description:
     "Infinite scroll [optional], Filter by Title and Duration, Sort by Duration",
   match: [

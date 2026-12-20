@@ -2,7 +2,7 @@ import type { MonkeyUserScript } from 'vite-plugin-monkey';
 
 export const meta: MonkeyUserScript = {
   name: 'JavDatabase PervertMonkey',
-  version: '1.0.3',
+  version: '1.0.4',
   description: 'Adds search movie links',
   match: ['https://www.javdatabase.com/*'],
   grant: 'none',

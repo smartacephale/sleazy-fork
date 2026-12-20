@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         x-x-x.video PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.0.2
+// @version      1.0.3
 // @author       violent-orangutan
 // @description  Infinite scroll [optional], Filter by Title and Duration, Sort by Duration
 // @license      MIT

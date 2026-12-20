@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JavDatabase PervertMonkey
 // @namespace    pervertmonkey
-// @version      1.0.3
+// @version      1.0.4
 // @author       violent-orangutan
 // @description  Adds search movie links
 // @license      MIT
